@@ -1,0 +1,69 @@
+/* src/components/BookFinder/GenreSelector.css */
+.genre-grid-container {
+  width: 100%;
+  margin-top: 30px;
+  text-align: left;
+}
+
+.genre-grid-container h2 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.genre-card {
+  height: 80px;
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+  /* --- NEW: Styles for the background image --- */
+  background-size: cover;
+  background-position: center;
+}
+
+.genre-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.genre-card span {
+  z-index: 2; /* Ensure text is above the background overlay */
+}
+
+/* The dark overlay for better text readability is still important */
+.genre-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Slightly darker overlay for images */
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+
+.genre-card:hover::before {
+  background: rgba(0, 0, 0, 0.2); /* Make overlay lighter on hover */
+}
+
+/* --- DELETED --- */
+/* We no longer need the #genre-.... gradient styles, so they have been removed. */
+

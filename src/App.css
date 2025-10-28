@@ -1,0 +1,349 @@
+/* src/App.css */
+
+/* --- Main App Layout --- */
+.App {
+  text-align: center;
+}
+
+/* --- Hero Header Section --- */
+.app-header {
+  background: linear-gradient(135deg, var(--secondary-color), #34495e);
+  padding: 50px 20px;
+  color: white;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+/* --- Search Bar --- */
+.search-bar {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-bar input {
+  width: min(500px, 70%);
+  padding: 15px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-main);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-color), 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.search-bar button {
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  background-color: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.search-bar button:hover {
+  background-color: var(--primary-dark);
+}
+
+.search-bar button:active {
+  transform: scale(0.98); 
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2); /* A smaller shadow */
+}
+/* src/App.css */
+
+/* ... after the button:active rule ... */
+
+.search-bar button:disabled {
+  background-color: var(--primary-dark);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* --- Results Section --- */
+.results-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* --- Message for Loading/No Results --- */
+.info-message {
+  font-size: 1.2rem;
+  color: #777;
+  margin-top: 50px;
+}
+
+/* --- Book List Grid --- */
+.book-list {
+  display: grid;
+  /* Creates a responsive grid of cards */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+/* --- Book Card Styling --- */
+.book-card {
+  background-color: var(--card-background);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--shadow-color);
+  overflow: hidden; /* Ensures image corners are rounded */
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 300px; /* Fixed height for uniformity */
+  object-fit: cover; /* Ensures image covers the area without distortion */
+  display: block;
+}
+
+.book-cover .no-cover {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0e0e0;
+  color: #999;
+}
+
+.book-info {
+  padding: 15px;
+}
+
+.book-info h3 {
+  font-size: 1.1rem;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+.book-info p {
+  font-size: 0.9rem;
+  margin: 4px 0;
+  color: #666;
+}
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+  .search-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* src/App.css (at the end) */
+
+/* --- Results Area Styling --- */
+.results-container {
+  padding-top: 40px;
+}
+
+.info-message {
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text-light);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+/* --- The Elegant Book Card --- */
+.book-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  border-top: 4px solid transparent; /* Placeholder for our colors */
+  color: var(--text-light);
+}
+
+.book-card:hover {
+  transform: translateY(-10px);
+}
+
+/* THIS IS THE MAGIC: Variant Colors for Elegance */
+.book-card:nth-child(4n + 1) { border-top-color: var(--color-purple); }
+.book-card:nth-child(4n + 2) { border-top-color: var(--color-blue); }
+.book-card:nth-child(4n + 3) { border-top-color: var(--color-pink); }
+.book-card:nth-child(4n + 4) { border-top-color: var(--color-orange); }
+
+.book-cover-container img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.no-cover {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.2);
+  font-size: 0.9rem;
+}
+
+.book-info {
+  padding: 15px;
+}
+
+.book-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin: 0 0 5px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Adds "..." if title is too long */
+}
+
+.book-info p {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.8;
+}/* src/App.css (at the end) */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.nav-buttons button {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-buttons button:hover {
+  background: white;
+  color: var(--color-blue);
+}
+
+/* src/App.css (add this at the end) */
+
+/* --- Ranked Book List View Styles --- */
+.book-list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Space between each book item */
+}
+
+.book-list-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.book-list-item:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.book-rank {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--text-light);
+  opacity: 0.8;
+  width: 50px; /* Give it a fixed width */
+  flex-shrink: 0; /* Prevent it from shrinking */
+  margin-right: 15px;
+}
+
+.book-list-cover {
+  width: 90px;
+  height: 130px;
+  flex-shrink: 0;
+  margin-right: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.book-list-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-cover-list {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+
+.book-list-details {
+  flex-grow: 1; /* Allow details to take remaining space */
+  color: var(--text-light);
+}
+
+.book-list-details h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin: 0 0 5px 0;
+  transition: color 0.3s ease; /* <-- ADD THIS LINE for a smooth color change */
+}
+
+/* --- ADD THIS ENTIRE NEW RULE BELOW --- */
+.book-list-item:hover .book-list-details h3 {
+  color: var(--color-pink); /* Or var(--color-blue), your choice! */
+}
+
+.book-list-details p {
+  margin: 0 0 10px 0;
+  opacity: 0.8;
+}
+
+.book-list-details .book-list-meta {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}

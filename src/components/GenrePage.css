@@ -1,0 +1,26 @@
+/* src/components/GenrePage.css */
+.genre-page-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.genre-page-header {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-light);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+  margin-bottom: 40px;
+}
+
+.genre-page-header h1 {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  margin: 10px 0;
+}
+
